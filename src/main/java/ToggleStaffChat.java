@@ -20,23 +20,23 @@ public class ToggleStaffChat implements CommandExecutor {
             sender.sendMessage(Config.noPermission);
             return false;
         }
-        if (Config.streamMode.containsKey(((Player) sender).getUniqueId())) {
+        if (Config.streamMode.contains(((Player) sender).getUniqueId())) {
             String streamModeDenial = ChatColor.translateAlternateColorCodes('&',"&cYou are currently in Streaming Mode, you cannot enable staff chat");
             sender.sendMessage(streamModeDenial);
             return false;
         }
         UUID playerUUID = ((Player) sender).getUniqueId();
         if (args.length < 1) {
-            if (!Config.staffToggle.containsKey(playerUUID)) {
-                Config.staffToggle.put(playerUUID, true);
+            if (!Config.staffToggle.contains(playerUUID)) {
+                Config.staffToggle.add(playerUUID);
                 sender.sendMessage(Config.staffAdd);
                 //Remove Player From Chat Channels
-                if (Config.streamerToggle.containsKey(((Player) sender).getUniqueId())) {
+                if (Config.streamerToggle.contains(((Player) sender).getUniqueId())) {
                     Config.streamerToggle.remove(((Player) sender).getUniqueId());
                     sender.sendMessage(Config.streamerRemove);
                     return true;
                 }
-                if (Config.adminToggle.containsKey(((Player) sender).getUniqueId())){
+                if (Config.adminToggle.contains(((Player) sender).getUniqueId())){
                     Config.adminToggle.remove(((Player) sender).getUniqueId());
                     sender.sendMessage(Config.adminRemove);
                     return true;

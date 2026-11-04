@@ -3,7 +3,7 @@ version: 1.9
 main: SmidgeThing
 api-version: 1.21
 author: hicupalot
-depend: [SuperVanish, LuckPerms]
+depend: [SuperVanish, LuckPerms, DiscordSRV]
 commands:
   ToggleAdminChat:
     description: Toggle/Speak the Admin Chat
@@ -75,13 +75,22 @@ commands:
   ToggleStreamMode:
     description: Removes you from staff broadcasts
     aliases: [recording, streaming, imlive]
+  Reload:
+    description: Reloads the plugin config
+    aliases: [refresh, updateconfig]
   permissions:
     smidge.staff:
-      descritpion: 'Allows Access To Staff Commands'
+      description: 'Allows Access To Staff Commands'
       default: op
+      children:
+        smidge.admin: false
+        smidge.streamer: true
     smidge.admin:
-      descritpion: 'Allows access to Admin Commands'
+      description: 'Allows access to Admin Commands'
       default: op
+      children:
+        smidge.staff: true
+        smidge.streamer: true
     smidge.streamer:
      description: 'Allows access to Streamer Commands'
      default: op

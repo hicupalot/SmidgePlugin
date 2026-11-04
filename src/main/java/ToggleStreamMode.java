@@ -21,10 +21,10 @@ public class ToggleStreamMode implements CommandExecutor {
         }
         UUID playerUUID = ((Player) sender).getUniqueId();
         if (args.length < 1) {
-            if (!Config.streamMode.containsKey(playerUUID)) {
-                Config.streamMode.put(playerUUID, true);
+            if (!Config.streamMode.contains(playerUUID)) {
+                Config.streamMode.add(playerUUID);
                 sender.sendMessage(Config.streamAdd);
-                if (Config.adminToggle.containsKey(playerUUID) || Config.staffToggle.containsKey(playerUUID)) {
+                if (Config.adminToggle.contains(playerUUID) || Config.staffToggle.contains(playerUUID)) {
                     Config.adminToggle.remove(playerUUID);
                     Config.staffToggle.remove(playerUUID);
                     Component toggleRemoval = Component.text("You were removed from staff channels!").color(TextColor.color(254,63,63));

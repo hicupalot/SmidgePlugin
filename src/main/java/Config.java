@@ -5,15 +5,17 @@ import org.bukkit.Location;
 import net.kyori.adventure.text.Component;
 import java.awt.*;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.UUID;
 
 public class Config {
-        public static final HashMap<UUID, Boolean> staffToggle = new HashMap<UUID, Boolean>();
-        public static final HashMap<UUID,Boolean>  adminToggle = new HashMap<UUID,Boolean>();
-        public static final HashMap<UUID, Boolean> streamerToggle = new HashMap<UUID, Boolean>();
-        public static final HashMap<UUID, Boolean> streamMode = new HashMap<UUID, Boolean>();
-        public static final HashMap<UUID, Boolean> petDeathToggle = new HashMap<UUID, Boolean>();
+        public static final HashSet<UUID> staffToggle = new HashSet<>();
+        public static final HashSet<UUID>  adminToggle = new HashSet<>();
+        public static final HashSet<UUID> streamerToggle = new HashSet<>();
+        public static final HashSet<UUID> streamMode = new HashSet<>();
+        public static final HashSet<UUID> petDeathToggle = new HashSet<>();
         public static final HashMap<UUID, Location> originalLocation = new HashMap<>();
+        public static final HashSet<UUID> temporaryConfirmation = new HashSet<>();
         public static final HashMap<UUID,Boolean> vanishState = new HashMap<>();
         //DEFAULT MESSAGES
         public static final Component noPermission = Component.text("[Smidge] You do not have permission").color(TextColor.color(254,63,63));

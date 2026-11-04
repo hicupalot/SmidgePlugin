@@ -21,16 +21,16 @@ public class ToggleStreamerChat implements CommandExecutor {
         }
         UUID playerUUID = ((Player) sender).getUniqueId();
         if (args.length < 1) {
-            if (!Config.streamerToggle.containsKey(playerUUID)) {
-                Config.streamerToggle.put(playerUUID, true);
+            if (!Config.streamerToggle.contains(playerUUID)) {
+                Config.streamerToggle.add(playerUUID);
                 sender.sendMessage(Config.streamerAdd);
                 //Remove Player From Chat Channels
-                if (Config.staffToggle.containsKey(((Player) sender).getUniqueId())) {
+                if (Config.staffToggle.contains(((Player) sender).getUniqueId())) {
                     Config.staffToggle.remove(((Player) sender).getUniqueId());
                     sender.sendMessage(Config.staffRemove);
                     return true;
                 }
-                if (Config.adminToggle.containsKey(((Player) sender).getUniqueId())){
+                if (Config.adminToggle.contains(((Player) sender).getUniqueId())){
                     Config.adminToggle.remove(((Player) sender).getUniqueId());
                     sender.sendMessage(Config.adminRemove);
                     return true;

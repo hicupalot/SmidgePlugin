@@ -17,12 +17,12 @@ public class Filter implements Listener {
                 if (config.getList("general").contains(word)) {
                     e.setCancelled(true);
                     String staffBroadcast = ChatColor.translateAlternateColorCodes('&', "&c[&ESMIDGEFILTER&c] "
-                            + player.getName() + " said " + word + " this word is in the general filter!");
+                            + player.getName() + " said " + e.getMessage() + " this was caught as " + word + " this word is in the general filter!");
                     String playerMessage = ChatColor.translateAlternateColorCodes('&', "&c[&eSMIDGEFILTER&c] You cannot say " +
                             word + " &con this server!");
                     player.sendMessage(playerMessage);
                     for (Player player1 : Bukkit.getOnlinePlayers()) {
-                        if (player1.hasPermission("smidge.staff") && !Config.streamMode.containsKey(player1.getUniqueId())) {
+                        if (player1.hasPermission("smidge.staff") && !Config.streamMode.contains(player1.getUniqueId())) {
                             player1.sendMessage(staffBroadcast);
                             //Possibly could use DiscordSRV
                         }

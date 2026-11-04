@@ -1,4 +1,6 @@
 import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -14,8 +16,10 @@ public class ChatMuted implements Listener {
             Player player = e.getPlayer();
             if (!player.hasPermission("smidge.staff")) {
                 e.setCancelled(true);
-                String reason = ChatColor.translateAlternateColorCodes('&',
-                        "&e[&cSMIDGE&e] &cYou cannot send messages as the chat is currently muted");
+                Component reason = Component.text().append(Component.text("[").color(TextColor.color(254, 63, 63))
+                        .append(Component.text("SMIDGE").color(TextColor.color(254, 254, 63)).append(Component.text("] ")
+                                        .color(TextColor.color(254, 63, 63)).
+                                        append(Component.text("You cannot send messages as the chat is currently muted")).color(TextColor.color(254, 63, 63))))).build();
                 e.getPlayer().sendMessage(reason);
             }
         }

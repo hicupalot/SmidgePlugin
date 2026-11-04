@@ -1,5 +1,4 @@
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -8,22 +7,23 @@ public final class SmidgeThing extends JavaPlugin {
     public static SmidgeThing getInstance() {
         return instance;
     }
+
     @Override
-   public void onEnable(){
+    public void onEnable() {
         instance = this;
-        String startup = ChatColor.translateAlternateColorCodes('&',"&6[SmidgeCode] is starting");
+        String startup = ChatColor.translateAlternateColorCodes('&', "&6[SmidgeCode] is starting");
         getLogger().info(startup);
         getConfig().options().copyDefaults(true);
         saveDefaultConfig();
-        getServer().getPluginManager().registerEvents(new EndDisable(),this);
-        getServer().getPluginManager().registerEvents(new AdminChat(),this);
-        getServer().getPluginManager().registerEvents(new StaffChat(),this);
-        getServer().getPluginManager().registerEvents(new StreamerChat(),this);
-        getServer().getPluginManager().registerEvents(new PetDeathPreventer(),this);
-        getServer().getPluginManager().registerEvents(new ChatMuted(),this);
+        getServer().getPluginManager().registerEvents(new EndDisable(), this);
+        getServer().getPluginManager().registerEvents(new AdminChat(), this);
+        getServer().getPluginManager().registerEvents(new StaffChat(), this);
+        getServer().getPluginManager().registerEvents(new StreamerChat(), this);
+        getServer().getPluginManager().registerEvents(new PetDeathPreventer(), this);
+        getServer().getPluginManager().registerEvents(new ChatMuted(), this);
         getServer().getPluginManager().registerEvents(new maintenance(), this);
         getServer().getPluginManager().registerEvents(new DeathMessageManager(), this);
-        getServer().getPluginManager().registerEvents(new Filter(),this);
+        getServer().getPluginManager().registerEvents(new Filter(), this);
         /*This Seperates out the Events and Commands
         ----------------------------------------------------------------------------------------
          */
@@ -48,11 +48,15 @@ public final class SmidgeThing extends JavaPlugin {
         getCommand("filterremove").setExecutor(new FilterRemove());
         getCommand("coinflip").setExecutor(new CoinFlip());
         getCommand("ToggleStreamMode").setExecutor(new ToggleStreamMode());
+        getCommand("Reload").setExecutor(new Reload());
+
     }
+
     @Override
     public void onDisable() {
-        String shutdown = ChatColor.translateAlternateColorCodes('&',"&c[SmidgeCode] Shutting Down!");
+        String shutdown = ChatColor.translateAlternateColorCodes('&', "&c[SmidgeCode] Shutting Down!");
         getLogger().info(shutdown);
     }
 }
+
 

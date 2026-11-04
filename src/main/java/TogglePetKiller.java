@@ -22,8 +22,8 @@ public class TogglePetKiller implements CommandExecutor {
             sender.sendMessage(ChatColor.RED+"[Smidge] Please do not add any command arguments");
         }
         if (args.length < 1) {
-            if (!Config.petDeathToggle.containsKey(playerUUID)) {
-                Config.petDeathToggle.put(playerUUID, true);
+            if (!Config.petDeathToggle.contains(playerUUID)) {
+                Config.petDeathToggle.add(playerUUID);
                 sender.sendMessage(ChatColor.YELLOW + "[" + ChatColor.RED + "PETKILLING" + ChatColor.YELLOW + "] "
                         + ChatColor.GOLD + "ENABLED");
                 return true;

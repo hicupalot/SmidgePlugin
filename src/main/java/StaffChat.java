@@ -15,12 +15,12 @@ public class StaffChat implements Listener {
         Player player = e.getPlayer();
         UUID playerUUID = e.getPlayer().getUniqueId();
         String chatMessage = e.getMessage();
-        if (Config.staffToggle.containsKey(playerUUID)) {
+        if (Config.staffToggle.contains(playerUUID)) {
             String colorMessage = ChatColor.translateAlternateColorCodes('&', chatMessage);
             String name = ChatColor.translateAlternateColorCodes('&', "&6"+e.getPlayer().getDisplayName());
             String StaffChatMessages = ChatColor.translateAlternateColorCodes('&',"&e[&cSTAFF&e] " + name + ": " + ChatColor.GREEN + colorMessage);
             for (Player staff : Bukkit.getOnlinePlayers()) {
-                if (staff.hasPermission("smidge.staff") && !Config.streamMode.containsKey(staff.getUniqueId())) {
+                if (staff.hasPermission("smidge.staff") && !Config.streamMode.contains(staff.getUniqueId())) {
                     staff.sendMessage(StaffChatMessages);
                 }
             }

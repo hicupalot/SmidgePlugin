@@ -4,6 +4,10 @@ general:
 stream:
   - teststream1
 
+loggedVanishState: []
+
+permanentShutDownLog: []
+
 isStreaming: false
 
 maintenance: false

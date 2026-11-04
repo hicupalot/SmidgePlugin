@@ -16,7 +16,7 @@ public class StreamerChat implements Listener {
         UUID playerUUID = e.getPlayer().getUniqueId();
         String chatMessage = e.getMessage();
         String colorMessage = ChatColor.translateAlternateColorCodes('&', chatMessage);
-        if (Config.streamerToggle.containsKey(playerUUID)) {
+        if (Config.streamerToggle.contains(playerUUID)) {
             String name = ChatColor.translateAlternateColorCodes('&', "&9"+e.getPlayer().getDisplayName());
             String StreamerChatMessages = ChatColor.translateAlternateColorCodes('&',"&e[&cSTAFF&e] " + name + ": " + ChatColor.GOLD + colorMessage);
             for (Player streamer : Bukkit.getOnlinePlayers()) {

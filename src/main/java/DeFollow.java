@@ -7,6 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -15,6 +16,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 public class DeFollow implements CommandExecutor, Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        FileConfiguration config = SmidgeThing.getInstance().getConfig();
         Component teleportConfirmation = Component.text("[Smidge] You were teleported back to your previous position").color(TextColor.color(217,163,52));
         if (!(sender instanceof Player)) {
             sender.sendMessage(Config.notPlayer);
@@ -34,11 +36,11 @@ public class DeFollow implements CommandExecutor, Listener {
             ((Player) sender).setGameMode(GameMode.CREATIVE);
             sender.sendMessage(teleportConfirmation);
         }
-        if (!Config.vanishState.containsKey(((Player) sender).getUniqueId())) {
+        if (!config.getStringList("loggedVanishState").contains(sender.getName())) {
             VanishAPI.showPlayer(((Player) sender));
-            Config.vanishState.remove(((Player) sender).getUniqueId(), true);
+            config.getStringList("loggedVanishState").remove(sender.getName());
         }
-        else if (Config.vanishState.get(((Player) sender).getUniqueId())){
+        else if (config.getStringList("loggedVanishState").contains(sender.getName())) {
             VanishAPI.hidePlayer(((Player) sender));
         }
         return true;

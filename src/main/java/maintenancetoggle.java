@@ -23,6 +23,7 @@ public class maintenancetoggle implements CommandExecutor {
         }
         if (!config.getBoolean("maintenance")){
             config.set("maintenance",true);
+            SmidgeThing.getInstance().saveConfig();
             Component maintenanceMessage = Component.text("Maintenance Mode Enabled").color(TextColor.color(254,63,63));
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.sendMessage(maintenanceMessage);
@@ -32,6 +33,7 @@ public class maintenancetoggle implements CommandExecutor {
         }
         else{
             config.set("maintenance",false);
+            SmidgeThing.getInstance().saveConfig();
             Component maintenanceMessage = Component.text("Maintenance Mode Disabled").color(TextColor.color(254,63,63));
             for (Player player : Bukkit.getOnlinePlayers()) {
                 player.sendMessage(maintenanceMessage);

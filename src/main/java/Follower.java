@@ -8,6 +8,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import java.util.List;
 public class Follower implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        FileConfiguration config = SmidgeThing.getInstance().getConfig();
         if (!(sender instanceof Player)) {
             sender.sendMessage(Config.notPlayer);
             return false;
@@ -41,7 +43,9 @@ public class Follower implements CommandExecutor, TabCompleter {
             } else {
                 Config.originalLocation.put(((Player) sender).getUniqueId(), ((Player) sender).getLocation());
                 if(VanishAPI.isInvisible(((Player) sender).getPlayer())){
-                    Config.vanishState.put(((Player) sender).getUniqueId(), true);
+                    config.getStringList("loggedVanishState").add(sender.getName());
+                    SmidgeThing.getInstance().saveConfig();
+                    return true;
                 }
                 else if (!VanishAPI.isInvisible(((Player) sender).getPlayer())){
                     return true;

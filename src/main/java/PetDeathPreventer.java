@@ -25,7 +25,7 @@ public class PetDeathPreventer implements Listener {
         if (!e.getEntity().getType().equals(EntityType.PLAYER) && e.getEntity().getType().isAlive()) {
             //Debug   Bukkit.broadcastMessage(e.getCause().toString());
             if (e.getEntity().getCustomName() != null) {
-                if (!Config.petDeathToggle.containsKey(playerUUID)) {
+                if (!Config.petDeathToggle.contains(playerUUID)) {
                     e.setCancelled(true);
                 }
             }

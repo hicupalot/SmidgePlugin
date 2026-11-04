@@ -15,12 +15,12 @@ public class AdminChat implements Listener {
         Player player = e.getPlayer();
         UUID playerUUID = e.getPlayer().getUniqueId();
         String chatMessage = e.getMessage();
-        if (Config.adminToggle.containsKey(playerUUID)) {
+        if (Config.adminToggle.contains(playerUUID)) {
         String colorMessage = ChatColor.translateAlternateColorCodes('&', chatMessage);
             String name = ChatColor.translateAlternateColorCodes('&', "&4"+e.getPlayer().getDisplayName());
             String AdminChatMessages = ChatColor.translateAlternateColorCodes('&',"&c[&4ADMIN&c] " + name + ": " + ChatColor.GOLD + colorMessage);
             for (Player admins : Bukkit.getOnlinePlayers()) {
-                if (admins.hasPermission("smidge.admin") && !Config.streamMode.containsKey(admins.getUniqueId())) {
+                if (admins.hasPermission("smidge.admin") && !Config.streamMode.contains(admins.getUniqueId())) {
                     admins.sendMessage(AdminChatMessages);
                 }
             }
