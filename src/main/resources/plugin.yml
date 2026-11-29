@@ -75,6 +75,9 @@ commands:
   ToggleStreamMode:
     description: Removes you from staff broadcasts
     aliases: [recording, streaming, imlive]
+  EmergencyStop:
+    description: Shuts down the server and logs who did it
+    aliases: [emergency, shutitdown, staffstop]
   Reload:
     description: Reloads the plugin config
     aliases: [refresh, updateconfig]

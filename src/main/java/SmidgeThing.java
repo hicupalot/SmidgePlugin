@@ -49,6 +49,7 @@ public final class SmidgeThing extends JavaPlugin {
         getCommand("coinflip").setExecutor(new CoinFlip());
         getCommand("ToggleStreamMode").setExecutor(new ToggleStreamMode());
         getCommand("Reload").setExecutor(new Reload());
+        getCommand("EmergencyStop").setExecutor(new EmergencyStop());
 
     }
 
